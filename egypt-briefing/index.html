@@ -89,6 +89,7 @@ body:not(.open) .pp{animation:bob 2.6s ease-in-out infinite}
 @keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(2.4)}to{opacity:.9;transform:rotate(-12deg) scale(1)}}
 .open .after{opacity:1}
 body:not(.open) .after{visibility:hidden}
+body:not(.ready) .stage .card,body:not(.ready) .after{pointer-events:none}
 body.png{background:var(--paper);padding:0;display:block}
 body.png .card{border-radius:0;box-shadow:none}
 body.png .perf::before,body.png .perf::after{background:#E2D8C6}
@@ -136,8 +137,10 @@ body.png .btn,body.png .pp,body.png .replay,body.png .cal{display:none}
 <script>{
 const b=document.body,pp=document.getElementById('pp');
 if(location.hash==='#png')b.classList.add('png','open');
-pp.addEventListener('click',()=>b.classList.add('open'));
-document.getElementById('replay').addEventListener('click',()=>{b.classList.remove('open');setTimeout(()=>pp.focus(),50)});
+let rt;const go=()=>{b.classList.add('open');clearTimeout(rt);rt=setTimeout(()=>b.classList.add('ready'),5200)};
+if(b.classList.contains('png'))b.classList.add('ready');
+pp.addEventListener('click',go);
+document.getElementById('replay').addEventListener('click',()=>{clearTimeout(rt);b.classList.remove('open','ready');setTimeout(()=>pp.focus(),50)});
 
 }</script>
 </body>
