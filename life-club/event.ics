@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//THE LIFE CLUB//TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:life-club-20270107@papayafish.github.io
+DTSTAMP:20261205T040000Z
+DTSTART:20270107T110000Z
+DTEND:20270107T140000Z
+SUMMARY:THE LIFE CLUB｜人生近況放映會
+LOCATION:A Good Place 信義區聚會小窩\, 台北市信義區基隆路一段 400 號 7 樓
+DESCRIPTION:帶一份簡報來，主題隨你\nhttps://papayafish.github.io/life-club/
+URL:https://papayafish.github.io/life-club/
+END:VEVENT
+END:VCALENDAR

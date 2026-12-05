@@ -90,6 +90,10 @@ body:not(.open) .pp{animation:bob 2.6s ease-in-out infinite}
 .open .stage .stamp{animation:stamp .35s cubic-bezier(.3,1.6,.5,1) 3.9s both}
 @keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(2.4)}to{opacity:.85;transform:rotate(-12deg) scale(1)}}
 .open .after{opacity:1}
+.cal{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:-8px}
+.cal a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;font-size:14px;font-weight:500;background:var(--paper)}
+.cal a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+body.png .cal{display:none}
 .replay{background:none;border:0;color:var(--sub);font:14px "Noto Sans TC",sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
 body:not(.open) .after{visibility:hidden}
 body.png .pp,body.png .replay{display:none}
@@ -132,6 +136,7 @@ body.png .pp,body.png .replay{display:none}
 </div>
 
 <a class="btn after" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF%E4%B8%80%E6%AE%B5400%E8%99%9F" target="_blank" rel="noopener"><i></i>打開 Google Maps</a>
+<div class="cal after"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=THE%20LIFE%20CLUB%EF%BD%9C%E4%BA%BA%E7%94%9F%E8%BF%91%E6%B3%81%E6%94%BE%E6%98%A0%E6%9C%83&amp;dates=20270107T190000/20270107T220000&amp;ctz=Asia/Taipei&amp;location=A%20Good%20Place%20%E4%BF%A1%E7%BE%A9%E5%8D%80%E8%81%9A%E6%9C%83%E5%B0%8F%E7%AA%A9%2C%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF%E4%B8%80%E6%AE%B5%20400%20%E8%99%9F%207%20%E6%A8%93&amp;details=%E5%B8%B6%E4%B8%80%E4%BB%BD%E7%B0%A1%E5%A0%B1%E4%BE%86%EF%BC%8C%E4%B8%BB%E9%A1%8C%E9%9A%A8%E4%BD%A0%0Ahttps%3A//papayafish.github.io/life-club/" target="_blank" rel="noopener">加到 Google 日曆</a><a href="event.ics">加到 Apple 行事曆</a></div>
 <button class="replay after" id="replay">再打開一次</button>
 <script>{
 const b=document.body,pp=document.getElementById('pp');
