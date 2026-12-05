@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LIFE CLUB</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 私人聚會邀請,溫柔有質感
+IDEA: 一張登機證
+PICTURE: 登機證本身,F-1 小黃魚在存根
+COLOUR and TYPE: 木瓜魚色票;Cormorant + 思源宋 + Noto Sans
+LAYOUT: 一張卡置中,下面一顆地圖按鈕
+*/
+:root{color-scheme:light dark;
+  --navy:#1F3A4D;--yellow:#E2A92E;--brick:#B0553F;--mist:#34596C;--sea30:#C6D8E3;--olive:#A9A47E;--paper:#FBF8F0;--ink:#2B2A26;
+  --bg:light-dark(#E4ECF0,#1a2a36);--sub:light-dark(#34596C,#C6D8E3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:20px;padding:24px 16px}
+.card{width:360px;max-width:100%;aspect-ratio:9/16;position:relative;color:var(--navy);overflow:hidden;background:var(--paper);border-radius:18px;box-shadow:0 12px 36px rgba(31,58,77,.2);display:flex;flex-direction:column}
+.lbl{font:600 11px/1 "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--mist)}
+.val{font-size:15px;font-weight:500;line-height:1.35;color:var(--ink);margin-top:3px}
+.big{font:700 34px/1 "Cormorant Garamond",serif;color:var(--navy)}
+.zh{font-family:"Noto Serif TC",serif}
+a.map{color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--yellow)}
+.side{position:absolute;right:0;top:0;bottom:0;width:10px;background:var(--yellow)}
+.top{padding:22px 24px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--navy);margin-right:10px}
+.top b{font:700 13px/1 "Cormorant Garamond",serif;letter-spacing:.06em}
+.hero{padding:18px 24px 6px}
+.club{font-size:12px;letter-spacing:.2em;color:var(--yellow);margin-bottom:8px}
+.hero h1{margin:0;font:700 40px/1 "Cormorant Garamond",serif}
+.hero .zh{font-size:18px;margin-top:6px}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:16px 34px 16px 24px}
+.route .r{text-align:right}
+.plane{width:44px;height:44px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:4px 34px 16px 24px}
+.full{grid-column:1/-1}
+.perf{margin:auto 0 0;border-top:2px dashed var(--olive);position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-10px}.perf::after{right:-10px}
+.stub{padding:14px 30px 20px 22px;display:flex;gap:10px;align-items:center}
+.stub svg{width:50px;height:46px;flex:none}
+.stamp{position:absolute;right:30px;top:150px;transform:rotate(-12deg);border:2px solid var(--brick);color:var(--brick);border-radius:6px;padding:4px 8px;font:700 12px/1 "Cormorant Garamond",serif;letter-spacing:.1em;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--navy);color:var(--paper);text-decoration:none;font-weight:500;font-size:15px}
+.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.btn i{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+body.png{background:var(--paper);padding:0;display:block}
+body.png .card{border-radius:0;box-shadow:none}
+body.png .perf::before,body.png .perf::after{background:#E4ECF0}
+body.png .btn{display:none}
+/* 打開護照 */
+.stage{position:relative;width:360px;max-width:100%;aspect-ratio:9/16;perspective:1200px}
+.stage .card{position:absolute;inset:0;width:100%}
+.pp{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:7/10;translate:-50% -50%;z-index:3;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;font:inherit}
+.pp:focus-visible{outline:3px solid var(--yellow);outline-offset:6px;border-radius:14px}
+.pp .in,.pp .cv{position:absolute;inset:0;border-radius:10px 14px 14px 10px}
+.pp .in{background:var(--paper);box-shadow:0 14px 34px rgba(31,58,77,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--mist);font:600 12px/1 "Cormorant Garamond",serif;letter-spacing:.1em}
+.pp .in svg{width:84px;height:76px}
+.open .pp .in svg{animation:swim 1.1s ease-in-out .7s 2}
+@keyframes swim{25%{transform:translateX(-7px) rotate(-6deg)}75%{transform:translateX(7px) rotate(6deg)}}
+.pp .cv{background:linear-gradient(160deg,#4F7488,var(--mist) 55%,#2C4C5E);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transform-origin:left center;backface-visibility:hidden;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 14px 34px rgba(31,58,77,.3);transition:transform .9s cubic-bezier(.6,.05,.3,1)}
+.pp .cv b{font:700 13px/1 "Cormorant Garamond",serif;letter-spacing:.24em;color:var(--yellow)}
+.pp .cv .t{font:700 26px/1.05 "Cormorant Garamond",serif;text-align:center}
+.pp .cv .zh{font-size:14px;color:var(--sea30)}
+.pp .cv svg{width:58px;height:44px}
+.pp .tap{position:absolute;left:0;right:0;bottom:-46px;text-align:center;font-size:14px;color:var(--sub)}
+.stage .card,.stage .stamp,.after{opacity:0}
+.stage .card{translate:0 40px;transition:opacity .3s ease,translate .3s ease}
+.after{transition:opacity .5s ease 4.3s}
+body:not(.open) .pp{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{translate:-50% calc(-50% - 8px)}}
+.open .pp{pointer-events:none;opacity:0;scale:.92;transition:opacity .45s ease 2.8s,scale .45s ease 2.8s}
+.open .pp .cv{transform:rotateY(-170deg)}
+.open .pp .tap{opacity:0;transition:opacity .3s}
+.open .stage .card{opacity:1;translate:0 0;transition:opacity .6s ease 3s,translate .7s cubic-bezier(.2,.8,.2,1) 3s}
+.open .stage .stamp{animation:stamp .35s cubic-bezier(.3,1.6,.5,1) 3.9s both}
+@keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(2.4)}to{opacity:.85;transform:rotate(-12deg) scale(1)}}
+.open .after{opacity:1}
+.replay{background:none;border:0;color:var(--sub);font:14px "Noto Sans TC",sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+body:not(.open) .after{visibility:hidden}
+body.png .pp,body.png .replay{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="f1" viewBox="0 0 110 100"><path d="M90 50 Q96 42 104 40 Q101 50 104 60 Q96 58 90 50 Z" fill="#EDC10F"/><rect x="12" y="14" width="80" height="72" rx="28" fill="#F7D417"/><circle cx="34" cy="38" r="10" fill="#fff"/><circle cx="32" cy="39" r="5.6" fill="#1F3A4D"/><g fill="#1F3A4D"><circle cx="52" cy="24" r="3.2"/><circle cx="66" cy="22" r="3.2"/><circle cx="79" cy="30" r="3.2"/><circle cx="58" cy="37" r="3.2"/><circle cx="73" cy="44" r="3.2"/><circle cx="84" cy="55" r="3.2"/><circle cx="24" cy="60" r="3.2"/><circle cx="40" cy="58" r="3.2"/><circle cx="56" cy="52" r="3.2"/><circle cx="66" cy="64" r="3.2"/><circle cx="34" cy="74" r="3.2"/><circle cx="50" cy="73" r="3.2"/><circle cx="78" cy="72" r="3.2"/></g></symbol>
+<symbol id="l2" viewBox="0 0 64 48"><g fill="none" stroke="#1F3A4D" stroke-width="2.6" stroke-linejoin="round"><path d="M22 12 V7 a3 3 0 0 1 3-3 h10 a3 3 0 0 1 3 3 V12"/><rect x="6" y="12" width="44" height="30" rx="9"/><path d="M50 27 L60 19 V35 Z"/></g><circle cx="28" cy="27" r="3.4" fill="#E2A92E"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path fill="#1F3A4D" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></symbol>
+<symbol id="l2w" viewBox="0 0 64 48"><g fill="none" stroke="#FBF8F0" stroke-width="2.6" stroke-linejoin="round"><path d="M22 12 V7 a3 3 0 0 1 3-3 h10 a3 3 0 0 1 3 3 V12"/><rect x="6" y="12" width="44" height="30" rx="9"/><path d="M50 27 L60 19 V35 Z"/></g><circle cx="28" cy="27" r="3.4" fill="#E2A92E"/></symbol>
+</defs></svg>
+
+<div class="stage">
+<button class="pp" id="pp" aria-label="打開邀請函">
+  <span class="in"><svg viewBox="0 0 110 100" aria-hidden="true"><use href="#f1"/></svg>PPT 001</span>
+  <span class="cv"><b>THE LIFE CLUB</b><svg aria-hidden="true"><use href="#l2w"/></svg><span class="t">PowerPoint<br>Party</span><span class="zh">給你的</span></span>
+  <span class="tap">點一下打開</span>
+</button>
+<main class="card" aria-label="PowerPoint Party 登機證">
+  <div class="side"></div>
+  <div class="top"><svg width="40" height="30" aria-label="木瓜魚"><use href="#l2"/></svg><b>BOARDING PASS</b></div>
+  <div class="hero"><div class="lbl club">THE LIFE CLUB</div><h1>PowerPoint<br>Party</h1><div class="zh">人生近況放映會</div></div>
+  <div class="route">
+    <div><div class="lbl">FROM</div><div class="big">ANY</div><div class="val">世界各地</div></div>
+    <svg class="plane" style="transform:rotate(90deg)" aria-hidden="true"><use href="#plane"/></svg>
+    <div class="r"><div class="lbl">TO</div><div class="big">TPE</div><div class="val">信義區</div></div>
+  </div>
+  <div class="grid">
+    <div><div class="lbl">FLIGHT</div><div class="val">PPT 001</div></div>
+    <div><div class="lbl">GATE</div><div class="val">7F</div></div>
+    <div class="full"><div class="lbl">DESTINATION</div><div class="val">A Good Place 信義區聚會小窩<br><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF%E4%B8%80%E6%AE%B5400%E8%99%9F" target="_blank" rel="noopener">台北市信義區基隆路一段 400 號 7 樓</a></div></div>
+    <div class="full"><div class="lbl">DATE · BOARDING TIME</div><div class="val">2027.1.7(四) 19:00</div></div>
+  </div>
+  <div class="stamp">BOARDING</div>
+  <div class="perf"></div>
+  <div class="stub"><svg viewBox="0 0 110 100" aria-hidden="true"><use href="#f1"/></svg><div class="val">帶一份簡報來，主題隨你<br><span style="font-size:13px;font-weight:400;white-space:nowrap">有一件想跟大家說的事就夠了</span></div></div>
+</main>
+</div>
+
+<a class="btn after" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF%E4%B8%80%E6%AE%B5400%E8%99%9F" target="_blank" rel="noopener"><i></i>打開 Google Maps</a>
+<button class="replay after" id="replay">再打開一次</button>
+<script>{
+const b=document.body,pp=document.getElementById('pp');
+if(location.hash==='#png')b.classList.add('png','open');
+pp.addEventListener('click',()=>{b.classList.add('open');setTimeout(()=>document.querySelector('.card').focus?.(),900)});
+document.getElementById('replay').addEventListener('click',()=>{b.classList.remove('open');setTimeout(()=>pp.focus(),50)});
+}</script>
+</body>
+</html>
