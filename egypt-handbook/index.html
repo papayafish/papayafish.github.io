@@ -90,10 +90,19 @@ footer.bar{position:relative;z-index:2;display:flex;align-items:center;justify-c
 body.fallback nav.chips{position:sticky;top:0;background:rgba(239,230,214,.94);backdrop-filter:blur(6px);z-index:6;justify-content:flex-start}
 body.fallback footer.bar{position:sticky;bottom:0;background:rgba(229,216,194,.94);backdrop-filter:blur(6px)}
 body.fallback .scroll{padding:8px 6px 20px;gap:10px}
+html{scroll-behavior:smooth}
+@media (min-width:900px){
+  body.fallback .scroll{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0;max-width:1440px;margin:0 auto;padding:16px 32px 40px;width:100%}
+  body.fallback .scroll img{width:100%;box-shadow:0 10px 24px rgba(60,40,20,.16)}
+  body.fallback .scroll img:nth-child(even){border-right:1px solid rgba(60,40,20,.08)}
+  body.fallback .scroll img.solo{grid-column:1/-1;width:50%;justify-self:center}
+  body.fallback nav.chips{justify-content:safe center}
+}
 body.fallback .scroll{display:flex} body.fallback main,body.fallback .arrow,body.fallback #zoomBtn,body.fallback .hint{display:none}
 
 .loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.2em}
 .mnav{display:none !important}
+body.fallback .mnav{display:inline-flex !important}
 @media (max-width:700px){
   header{padding-top:16px} .arrow{width:38px;height:38px;font-size:18px}
   .tool span.t{display:none}
@@ -137,7 +146,6 @@ body.fallback .scroll{display:flex} body.fallback main,body.fallback .arrow,body
 </div>
 <div class="zoom" id="zoom"><button class="close" id="zClose" aria-label="關閉">×</button><img id="zImg" alt=""></div>
 
-<script src="page-flip.browser.js"></script>
 <script>
 (function(){
   var N = 36;
@@ -181,7 +189,7 @@ body.fallback .scroll{display:flex} body.fallback main,body.fallback .arrow,body
   }
   function go(p){
     p=Math.max(1,Math.min(N,p));
-    if(pf){ pf.flip(p-1); } else { var el=document.getElementById('s'+p); if(el) el.scrollIntoView({behavior:'smooth'}); setCur(p); }
+    if(pf){ pf.flip(p-1); } else { var el=document.getElementById('s'+p); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); setCur(p); }
   }
 
   function sizeBook(){
@@ -220,8 +228,8 @@ body.fallback .scroll{display:flex} body.fallback main,body.fallback .arrow,body
   function fallback(){
     document.body.classList.add('fallback');
     var sc=document.getElementById('scroll');
-    for(var i=1;i<=N;i++){ var im=document.createElement('img'); im.id='s'+i; im.loading='lazy'; im.src=src(i); im.alt='第'+i+'頁'; sc.appendChild(im); }
-    document.getElementById('hint').textContent='往下滑閱讀・兩指可放大';
+    for(var i=1;i<=N;i++){ var im=document.createElement('img'); im.id='s'+i; im.loading=i<=3?'eager':'lazy'; im.decoding='async'; im.src=src(i); im.alt='第'+i+'頁'; if(i===1||i===N) im.className='solo'; sc.appendChild(im); }
+    document.getElementById('hint').textContent='往下滑閱讀';
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) setCur(+e.target.id.slice(1)); }); },{rootMargin:'-45% 0px -50% 0px'});
     [].forEach.call(sc.children,function(im){ io.observe(im); });
     var start=parseInt((location.hash.match(/p(\d+)/)||[])[1]||'1',10);
@@ -229,7 +237,7 @@ body.fallback .scroll{display:flex} body.fallback main,body.fallback .arrow,body
     if(window.innerWidth>=820){ window.addEventListener('resize',function(){},false); }
   }
 
-  var phone = window.innerWidth < 820;
+  var phone = true; // 全部用往下滑閱讀
   if(window.St && St.PageFlip && !phone){
     try{ build(); }catch(e){ fallback(); }
     var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(function(){
@@ -240,8 +248,10 @@ body.fallback .scroll{display:flex} body.fallback main,body.fallback .arrow,body
     },250); });
   } else { fallback(); }
 
-  prev.onclick=function(){ pf ? pf.flipPrev() : go(cur-1); };
-  next.onclick=function(){ pf ? pf.flipNext() : go(cur+1); };
+  var wide=function(){ return window.innerWidth>=900; };
+  var step=function(d){ if(!wide()) return go(cur+d); var t=cur+d*2; if(cur===1&&d>0) t=2; else if(t>1 && t%2===1) t-=1; go(t); };
+  prev.onclick=function(){ pf ? pf.flipPrev() : step(-1); };
+  next.onclick=function(){ pf ? pf.flipNext() : step(1); };
   document.getElementById('mprev').onclick=function(){ prev.onclick(); };
   document.getElementById('mnext').onclick=function(){ next.onclick(); };
   document.addEventListener('keydown',function(e){
