@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>大河流光・法老永恆之境 13 日｜行前手冊</title>
+<meta name="claude:search" content="An online flipbook of a 36-page Egypt group-tour travel handbook. Readers turn pages like a printed book, jump to sections or days from chips, see all pages as a grid, and zoom a page to read. Warm sand background with gold accents.">
+<meta name="description" content="大河流光・法老永恆之境 13 日 行前手冊電子版">
+<meta property="og:title" content="大河流光・法老永恆之境 13 日｜行前手冊">
+<meta property="og:description" content="翻開你的埃及行前手冊">
+<meta property="og:image" content="https://papayafish.tw/egypt-handbook/pages/p-01.jpg">
+<meta property="og:url" content="https://papayafish.tw/egypt-handbook/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#efe6d6; --sand2:#e5d8c2; --ink:#3b3127; --muted:#8a7a66;
+  --gold:#b08a4a; --gold2:#d4b47a; --nile:#2f5d6b; --paper:#fbf8f2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{min-height:100%}
+body:not(.fallback){height:100%}
+body{
+  font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(ellipse at 50% -10%, #f7f0e3 0%, transparent 60%),
+    linear-gradient(180deg,var(--sand) 0%,var(--sand2) 100%);
+  min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;
+}
+/* subtle contour lines */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='none' stroke='%23c9b28a' stroke-width='.6'%3E%3Cpath d='M-50 120 C 120 60 260 180 420 110 S 640 90 700 140'/%3E%3Cpath d='M-50 170 C 120 110 260 230 420 160 S 640 140 700 190'/%3E%3Cpath d='M-50 420 C 100 380 280 470 430 410 S 620 400 700 440'/%3E%3Cpath d='M-50 470 C 100 430 280 520 430 460 S 620 450 700 490'/%3E%3C/g%3E%3C/svg%3E");}
+header{position:relative;z-index:2;text-align:center;padding:22px 16px 8px}
+.eyebrow{font-size:11px;letter-spacing:.38em;color:var(--gold);text-transform:uppercase}
+h1{font-family:"Noto Serif TC",serif;font-weight:600;font-size:clamp(20px,3.2vw,30px);letter-spacing:.12em;margin:6px 0 2px}
+.sub{font-size:13px;color:var(--muted);letter-spacing:.08em}
+.rule{width:60px;height:1px;background:var(--gold);margin:10px auto 0;position:relative}
+.rule::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);background:var(--sand);border:1px solid var(--gold)}
+
+nav.chips{position:relative;z-index:2;display:flex;gap:8px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none;justify-content:safe center}
+nav.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid rgba(176,138,74,.45);background:rgba(251,248,242,.6);color:var(--ink);
+  font:500 13px "Noto Sans TC",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+.chip:hover{border-color:var(--gold);background:var(--paper)}
+.chip.on{background:var(--nile);border-color:var(--nile);color:#fff}
+
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:8px 8px 4px;min-height:0}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+#book{margin:0 auto;filter:drop-shadow(0 18px 30px rgba(60,40,20,.22)) drop-shadow(0 4px 8px rgba(60,40,20,.12))}
+.page{background:var(--paper)}
+.page img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(176,138,74,.5);background:rgba(251,248,242,.85);color:var(--gold);font-size:22px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:.2s;backdrop-filter:blur(4px)}
+.arrow:hover{background:var(--paper);color:var(--nile);border-color:var(--nile)}
+.arrow.l{left:max(8px,2vw)} .arrow.r{right:max(8px,2vw)}
+.arrow:disabled{opacity:.25;cursor:default}
+
+footer.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+.count{font-family:"Noto Serif TC",serif;font-size:14px;color:var(--muted);min-width:88px;text-align:center;letter-spacing:.08em}
+.count b{color:var(--ink);font-weight:600}
+.tool{border:1px solid rgba(176,138,74,.45);background:rgba(251,248,242,.7);color:var(--ink);border-radius:999px;
+  padding:8px 14px;font:500 13px "Noto Sans TC",sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tool:hover{border-color:var(--gold);background:var(--paper)}
+.hint{font-size:12px;color:var(--muted);text-align:center;padding:0 16px 4px;position:relative;z-index:2}
+
+/* grid overlay */
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(239,230,214,.97);display:none;flex-direction:column}
+.overlay.show{display:flex}
+.ov-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(176,138,74,.3)}
+.ov-head h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;letter-spacing:.1em}
+.close{border:none;background:none;font-size:28px;color:var(--muted);cursor:pointer;line-height:1}
+.grid{overflow:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px 14px}
+.grid button{border:none;background:none;cursor:pointer;text-align:center;font:12px "Noto Sans TC",sans-serif;color:var(--muted)}
+.grid img{width:100%;aspect-ratio:148/210;object-fit:cover;border-radius:2px;box-shadow:0 4px 12px rgba(60,40,20,.15);transition:.2s;display:block;margin-bottom:6px;background:var(--paper)}
+.grid button:hover img{transform:translateY(-3px);box-shadow:0 8px 18px rgba(60,40,20,.22)}
+
+/* zoom */
+.zoom{position:fixed;inset:0;z-index:30;background:rgba(30,24,18,.92);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom.show{display:block}
+.zoom img{display:block;margin:0 auto;width:min(100%,900px);height:auto}
+.zoom .close{position:fixed;top:10px;right:14px;color:#fff;z-index:31;background:rgba(0,0,0,.35);width:44px;height:44px;border-radius:50%}
+
+/* fallback scroll mode */
+.scroll{display:none;flex-direction:column;align-items:center;gap:14px;padding:10px 10px 30px}
+.scroll img{width:min(100%,640px);aspect-ratio:1130/1600;box-shadow:0 6px 16px rgba(60,40,20,.16);background:var(--paper);scroll-margin-top:64px}
+body.fallback nav.chips{position:sticky;top:0;background:rgba(239,230,214,.94);backdrop-filter:blur(6px);z-index:6;justify-content:flex-start}
+body.fallback footer.bar{position:sticky;bottom:0;background:rgba(229,216,194,.94);backdrop-filter:blur(6px)}
+body.fallback .scroll{padding:8px 6px 20px;gap:10px}
+body.fallback .scroll{display:flex} body.fallback main,body.fallback .arrow,body.fallback #zoomBtn,body.fallback .hint{display:none}
+
+.loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.2em}
+.mnav{display:none !important}
+@media (max-width:700px){
+  header{padding-top:16px} .arrow{width:38px;height:38px;font-size:18px}
+  .tool span.t{display:none}
+  .arrow{display:none}
+  .mnav{display:inline-flex !important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Egypt · 13 Days · Travel Book</div>
+  <h1>大河流光・法老永恆之境</h1>
+  <div class="sub">2027 年 1 月｜行前手冊</div>
+  <div class="rule"></div>
+</header>
+
+<nav class="chips" id="chips"></nav>
+
+<main>
+  <div class="stage">
+    <div class="loader" id="loader">翻開手冊中⋯</div>
+    <button class="arrow l" id="prev" aria-label="上一頁">‹</button>
+    <div id="book"></div>
+    <button class="arrow r" id="next" aria-label="下一頁">›</button>
+  </div>
+</main>
+<div class="scroll" id="scroll"></div>
+
+<div class="hint" id="hint">點兩下可放大閱讀・拖曳頁角翻頁</div>
+<footer class="bar">
+  <button class="tool" id="gridBtn" title="全部頁面">▦ <span class="t">全部頁面</span></button>
+  <button class="tool mnav" id="mprev" aria-label="上一頁">‹</button>
+  <div class="count" id="count"><b>1</b> / 36</div>
+  <button class="tool mnav" id="mnext" aria-label="下一頁">›</button>
+  <button class="tool" id="zoomBtn" title="放大這頁">⌕ <span class="t">放大閱讀</span></button>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="ov-head"><h2>全部頁面</h2><button class="close" id="ovClose" aria-label="關閉">×</button></div>
+  <div class="grid" id="grid"></div>
+</div>
+<div class="zoom" id="zoom"><button class="close" id="zClose" aria-label="關閉">×</button><img id="zImg" alt=""></div>
+
+<script src="page-flip.browser.js"></script>
+<script>
+(function(){
+  var N = 36;
+  var src = function(i){ return 'pages/p-' + String(i).padStart(2,'0') + '.jpg'; };
+  var th  = function(i){ return 'thumbs/p-' + String(i).padStart(2,'0') + '.jpg'; };
+  // 章節(頁碼 1 起算)
+  var sections = [
+    ['封面',1],['集合與航班',2],['13 天一覽',3],['行程路線',4],['精選住宿',5],['行程特色',8],
+    ['Day 1',12],['Day 2',13],['Day 3',14],['Day 4',15],['Day 5',16],['Day 6',17],['Day 7',18],
+    ['Day 8',19],['Day 9',20],['Day 10',21],['Day 11',22],['Day 12',23],['Day 13',24],
+    ['時差・天氣・穿著',25],['錢・電・網路',26],['在埃及',27],['緊急聯絡',28],['小知識・美食',29],
+    ['認識埃及神',30],['行李清單',35]
+  ];
+  var labels = {}; sections.forEach(function(s){ labels[s[1]] = s[0]; });
+
+  var chips = document.getElementById('chips');
+  sections.forEach(function(s){
+    var b = document.createElement('button'); b.className='chip'; b.textContent=s[0]; b.dataset.p=s[1];
+    b.onclick = function(){ go(s[1]); }; chips.appendChild(b);
+  });
+  var grid = document.getElementById('grid');
+  for (var i=1;i<=N;i++){ (function(i){
+    var b=document.createElement('button');
+    b.innerHTML='<img loading="lazy" src="'+th(i)+'" alt="第'+i+'頁">'+(labels[i]||('p.'+i));
+    b.onclick=function(){ closeOv(); go(i); }; grid.appendChild(b);
+  })(i); }
+
+  var pf=null, cur=1;
+  var countEl=document.getElementById('count'), prev=document.getElementById('prev'), next=document.getElementById('next');
+
+  function setCur(p){
+    cur=p; countEl.innerHTML='<b>'+p+'</b> / '+N;
+    prev.disabled = p<=1; next.disabled = p>=N;
+    var active=null;
+    sections.forEach(function(s){ if (s[1]<=p) active=s[1]; });
+    [].forEach.call(chips.children,function(c){
+      var on = +c.dataset.p===active; c.classList.toggle('on',on);
+      if(on){ chips.scrollTo({left:c.offsetLeft-chips.clientWidth/2+c.clientWidth/2,behavior:'smooth'}); }
+    });
+    try{ history.replaceState(null,'','#p'+p); }catch(e){}
+  }
+  function go(p){
+    p=Math.max(1,Math.min(N,p));
+    if(pf){ pf.flip(p-1); } else { var el=document.getElementById('s'+p); if(el) el.scrollIntoView({behavior:'smooth'}); setCur(p); }
+  }
+
+  function sizeBook(){
+    var main=document.querySelector('main').getBoundingClientRect();
+    var h=Math.max(260, main.height-12), w=window.innerWidth;
+    var portrait = w < 820;
+    var pageH = h, pageW = pageH*148/210;
+    var maxW = portrait ? w-24 : (w-140)/2;
+    if(pageW>maxW){ pageW=maxW; pageH=pageW*210/148; }
+    return {w:Math.floor(pageW), h:Math.floor(pageH), portrait:portrait};
+  }
+
+  function build(){
+    var start = parseInt((location.hash.match(/p(\d+)/)||[])[1]||'1',10);
+    var book=document.getElementById('book'); book.innerHTML='';
+    for(var i=1;i<=N;i++){
+      var d=document.createElement('div'); d.className='page';
+      if(i===1||i===N) d.setAttribute('data-density','hard');
+      d.innerHTML='<img src="'+src(i)+'" alt="第'+i+'頁" '+(i>4?'loading="lazy"':'')+'>';
+      book.appendChild(d);
+    }
+    var s=sizeBook();
+    book.style.width=(s.portrait?s.w:s.w*2)+'px'; book.style.height=s.h+'px';
+    pf = new St.PageFlip(book,{
+      width:s.w, height:s.h, size:'fixed',
+      showCover:true, usePortrait:true, mobileScrollSupport:false,
+      maxShadowOpacity:.35, flippingTime:700, drawShadow:true, autoSize:false,
+      startPage:Math.max(0,start-1)
+    });
+    pf.loadFromHTML(book.querySelectorAll('.page'));
+    pf.on('flip',function(e){ setCur(e.data+1); });
+    document.getElementById('loader').style.display='none';
+    setCur(Math.max(1,start));
+  }
+
+  function fallback(){
+    document.body.classList.add('fallback');
+    var sc=document.getElementById('scroll');
+    for(var i=1;i<=N;i++){ var im=document.createElement('img'); im.id='s'+i; im.loading='lazy'; im.src=src(i); im.alt='第'+i+'頁'; sc.appendChild(im); }
+    document.getElementById('hint').textContent='往下滑閱讀・兩指可放大';
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) setCur(+e.target.id.slice(1)); }); },{rootMargin:'-45% 0px -50% 0px'});
+    [].forEach.call(sc.children,function(im){ io.observe(im); });
+    var start=parseInt((location.hash.match(/p(\d+)/)||[])[1]||'1',10);
+    setCur(start); if(start>1) setTimeout(function(){ document.getElementById('s'+start).scrollIntoView(); },50);
+    if(window.innerWidth>=820){ window.addEventListener('resize',function(){},false); }
+  }
+
+  var phone = window.innerWidth < 820;
+  if(window.St && St.PageFlip && !phone){
+    try{ build(); }catch(e){ fallback(); }
+    var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(function(){
+      var p=cur; try{ pf.destroy(); }catch(e){}
+      var m=document.querySelector('.stage'); if(!document.getElementById('book')){ var b=document.createElement('div'); b.id='book'; m.insertBefore(b,next); }
+      if(window.innerWidth<820){ location.reload(); return; }
+      location.hash='p'+p; build();
+    },250); });
+  } else { fallback(); }
+
+  prev.onclick=function(){ pf ? pf.flipPrev() : go(cur-1); };
+  next.onclick=function(){ pf ? pf.flipNext() : go(cur+1); };
+  document.getElementById('mprev').onclick=function(){ prev.onclick(); };
+  document.getElementById('mnext').onclick=function(){ next.onclick(); };
+  document.addEventListener('keydown',function(e){
+    if(document.getElementById('zoom').classList.contains('show')||document.getElementById('overlay').classList.contains('show')){ if(e.key==='Escape'){ closeZoom(); closeOv(); } return; }
+    if(e.key==='ArrowLeft') prev.onclick(); if(e.key==='ArrowRight') next.onclick();
+  });
+
+  var ov=document.getElementById('overlay');
+  function closeOv(){ ov.classList.remove('show'); }
+  document.getElementById('gridBtn').onclick=function(){ ov.classList.add('show'); };
+  document.getElementById('ovClose').onclick=closeOv;
+
+  var zoom=document.getElementById('zoom'), zImg=document.getElementById('zImg');
+  function openZoom(p){ zImg.src=src(p); zoom.classList.add('show'); zoom.scrollTop=0; }
+  function closeZoom(){ zoom.classList.remove('show'); }
+  document.getElementById('zoomBtn').onclick=function(){
+    var p=cur; if(pf){ try{ p=(pf.getCurrentPageIndex()+1);}catch(e){} } openZoom(p);
+  };
+  document.getElementById('zClose').onclick=closeZoom;
+  document.getElementById('book').addEventListener('dblclick',function(){ document.getElementById('zoomBtn').onclick(); });
+})();
+</script>
+</body>
+</html>
