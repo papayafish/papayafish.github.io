@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>手冊範例|木瓜魚 Papaya Fish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F2EA;--ink:#1F3A4D;--mute:#55504A;--gold:#B08A3E;--line:#E4DCCD}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--mute);font:16px/1.9 "Noto Sans TC",system-ui,sans-serif}
+a{color:var(--ink)}
+.top{max-width:1240px;margin:0 auto;padding:22px clamp(20px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{font-size:.8rem;letter-spacing:.2em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.brand{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--ink);font-size:.95rem;border:0!important}
+.gate{max-width:460px;margin:clamp(40px,10vh,110px) auto;padding:0 24px;text-align:center}
+.eyebrow{font-size:.72rem;letter-spacing:.4em;color:#7A8C97}
+h1{font-family:"Noto Serif TC",serif;font-weight:400;color:var(--ink);letter-spacing:.14em;font-size:clamp(1.6rem,4vw,2.1rem);margin:10px 0 8px}
+.gate p{margin:0 0 26px}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+input{font:inherit;font-size:1rem;padding:0 20px;min-height:52px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);width:min(260px,100%);letter-spacing:.1em}
+button{font:inherit;cursor:pointer}
+.go{min-height:52px;padding:0 30px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);letter-spacing:.24em}
+.err{color:#B0553F;min-height:1.9em;margin-top:12px;font-size:.92rem}
+.ask{font-size:.9rem;margin-top:6px}
+.pubs{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:46px auto 0;max-width:900px;padding:0 24px}
+.pub{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pub .row{display:flex;gap:6px}
+.pub img{height:150px;width:auto;box-shadow:0 2px 10px rgba(31,58,77,.12);background:#fff}
+.pub span{font-family:"Noto Serif TC",serif;color:var(--ink);letter-spacing:.12em;font-size:.95rem}
+.book{display:none}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 20px 26px;position:sticky;top:0;background:var(--paper);z-index:2}
+.tabs button{min-height:44px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);letter-spacing:.16em}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pages{max-width:1500px;margin:0 auto;padding:0 clamp(12px,3vw,40px) 80px;display:grid;grid-template-columns:1fr;gap:clamp(12px,2vw,22px);justify-items:center}
+@media(min-width:900px){.pages{grid-template-columns:1fr 1fr}.pages .first{grid-column:1/-1;max-width:50%}}
+.pg{width:100%;aspect-ratio:1412/2000;background:#fff;box-shadow:0 2px 14px rgba(31,58,77,.12)}
+.pg img{width:100%;height:100%;display:block}
+.note{text-align:center;font-size:.85rem;padding:0 20px 18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="../index.html">PAPAYA FISH</a><a href="../handbook.html">← 回手冊介紹</a></div>
+
+<section class="gate" id="gate">
+  <div class="eyebrow">SAMPLES</div>
+  <h1>手冊範例</h1>
+  <p>木瓜魚做過的兩本手冊，輸入密碼就能整本翻。</p>
+  <form id="f"><label for="pw" style="position:absolute;left:-9999px">密碼</label><input id="pw" type="password" autocomplete="off" placeholder="密碼" required><button class="go" type="submit">打開</button></form>
+  <div class="err" id="err" role="alert"></div>
+  <div class="ask">還沒有密碼？<a href="https://line.me/R/ti/p/@854ufrmp" target="_blank" rel="noopener">LINE 跟我們要 →</a></div>
+</section>
+<div class="pubs" id="pubs"></div>
+
+<section class="book" id="book">
+  <div class="tabs" id="tabs"></div>
+  <p class="note">範例已拿掉個人資料。</p>
+  <div class="pages" id="pages"></div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+let meta,key,urls=[];
+async function load(){meta=await (await fetch('meta.json',{cache:'no-store'})).json();
+  $('#pubs').innerHTML=meta.books.map(b=>`<div class="pub"><div class="row">${[1,2,3].map(n=>`<img src="${b.key}/pub-0${n}.jpg" alt="${b.title} 第 ${n} 頁" loading="lazy">`).join('')}</div><span>${b.title}</span></div>`).join('');
+  const saved=sessionStorage.getItem('pf-pw'); if(saved) tryPw(saved,true);}
+async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:hex(meta.salt),iterations:meta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);}
+async function dec(buf){const b=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));}
+async function tryPw(pw,quiet){try{key=await derive(pw);const ok=new TextDecoder().decode(await dec(hex(meta.check)));if(ok!=='papaya-ok')throw 0;
+  sessionStorage.setItem('pf-pw',pw);open();}catch(e){key=null;if(!quiet)$('#err').textContent='密碼不對，再試一次。';}}
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#err').textContent='';tryPw($('#pw').value.trim());});
+function open(){$('#gate').style.display='none';$('#pubs').style.display='none';$('#book').style.display='block';
+  $('#tabs').innerHTML=meta.books.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==0}">${b.title}</button>`).join('');
+  $('#tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===t));show(+t.dataset.i);};
+  show(0);}
+let io;
+function show(i){const b=meta.books[i];urls.forEach(URL.revokeObjectURL);urls=[];if(io)io.disconnect();
+  $('#pages').innerHTML=Array.from({length:b.pages},(_,k)=>`<div class="pg${k==0?' first':''}" data-src="${b.key}/${String(k+1).padStart(2,'0')}.txt" aria-label="${b.title} 第 ${k+1} 頁"></div>`).join('');
+  io=new IntersectionObserver(es=>es.forEach(async en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);
+    try{const r=await fetch(el.dataset.src);const t=(await r.text()).trim();const img=await dec(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));const u=URL.createObjectURL(new Blob([img],{type:'image/jpeg'}));urls.push(u);
+    el.innerHTML=`<img src="${u}" alt="${el.getAttribute('aria-label')}">`;}catch(e){}}),{rootMargin:'800px'});
+  document.querySelectorAll('.pg').forEach(el=>io.observe(el));window.scrollTo(0,0);}
+load();
+</script>
+</body>
+</html>
