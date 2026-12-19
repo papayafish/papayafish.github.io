@@ -213,7 +213,7 @@ body.flipmode header{padding-top:10px} body.flipmode header .sub,body.flipmode h
   }
 
   /* ---- 翻書(電腦):3D 翻頁 ---- */
-  const L=N/2; let leaves=[], k=0, busy=false;
+  const L=N/2; let leaves=[], k=0, busy=false, pend=null;
   function sizeBook(){
     const top=chips.getBoundingClientRect().bottom, foot=document.querySelector('footer.bar').offsetHeight;
     const avail=window.innerHeight-top-foot-24;
@@ -233,6 +233,7 @@ body.flipmode header{padding-top:10px} body.flipmode header .sub,body.flipmode h
       lf.querySelector('.back').ondblclick=e=>{e.stopPropagation();openZoom(bk);};
       b.appendChild(lf); leaves.push(lf);
     }
+    setTimeout(()=>leaves.forEach(lf=>lf.querySelectorAll('img').forEach(im=>im.loading='eager')),1200);
   }
   function zs(){ leaves.forEach((lf,i)=>{ lf.style.zIndex = i<k ? (i+1) : (L-i+L); }); }
   function paint(){
@@ -244,7 +245,7 @@ body.flipmode header{padding-top:10px} body.flipmode header .sub,body.flipmode h
     for(let i=Math.max(0,k-2);i<Math.min(L,k+3);i++) leaves[i].querySelectorAll('img').forEach(im=>im.loading='eager');
   }
   function flipTo(t){
-    t=Math.max(0,Math.min(L,t)); if(t===k||busy) return;
+    t=Math.max(0,Math.min(L,t)); if(busy){ pend=t; return; } if(t===k) return;
     const dir=t>k?1:-1, steps=Math.abs(t-k); busy=true;
     let n=0;
     const one=()=>{
@@ -252,7 +253,7 @@ body.flipmode header{padding-top:10px} body.flipmode header .sub,body.flipmode h
       lf.style.zIndex=3*L; lf.classList.add('moving');
       k+=dir; paint();
       setTimeout(()=>{ lf.classList.remove('moving'); zs(); },900);
-      n++; if(n<steps) setTimeout(one, steps>3?120:260); else setTimeout(()=>{busy=false;},steps>1?300:450);
+      n++; if(n<steps) setTimeout(one, steps>3?120:260); else setTimeout(()=>{busy=false; if(pend!==null){ const q=pend; pend=null; flipTo(q); }},steps>1?300:450);
     };
     one();
   }
@@ -301,7 +302,7 @@ body.flipmode header{padding-top:10px} body.flipmode header .sub,body.flipmode h
     if($('zoom').classList.contains('show')||$('overlay').classList.contains('show')){ if(e.key==='Escape'){closeZoom();closeOv();} return; }
     if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1);
   });
-  let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(apply,200); });
+  let rt, lastW=window.innerWidth; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const w=window.innerWidth; if(w!==lastW){ lastW=w; apply(); } else if(mode==='flip'&&wide()) sizeBook(); },200); });
 
   const ov=$('overlay'); function closeOv(){ ov.classList.remove('show'); }
   $('gridBtn').onclick=()=>ov.classList.add('show'); $('ovClose').onclick=closeOv;
