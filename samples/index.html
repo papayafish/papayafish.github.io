@@ -39,6 +39,38 @@ button{font:inherit;cursor:pointer}
 .pg{width:100%;aspect-ratio:1412/2000;background:#fff;box-shadow:0 2px 14px rgba(31,58,77,.12)}
 .pg img{width:100%;height:100%;display:block}
 .note{text-align:center;font-size:.85rem;padding:0 20px 18px}
+/* ===== 翻書模式(和出團手冊翻頁版同一套:翻角才翻頁)===== */
+.mode{display:flex;justify-content:center;padding:0 20px 14px}
+.mode button{min-height:44px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);letter-spacing:.14em;font-size:.9rem}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fwrap{display:none;flex-direction:column;align-items:center;gap:14px;padding:14px 0 60px;scroll-margin-top:64px}
+body.flip .pages{display:none} body.flip .fwrap{display:flex}
+.fbook{position:relative;perspective:6500px;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.fbook.k0{transform:translateX(-25%)} .fbook.kend{transform:translateX(25%)}
+.fbook::before{content:"";position:absolute;inset:3% 1% -2.5% 1%;background:rgba(31,58,77,.26);filter:blur(22px);z-index:-1;border-radius:8px;transition:inset .9s}
+.fbook.k0::before{left:51%} .fbook.kend::before{right:51%}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
+.face img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.face.front::after{background:linear-gradient(90deg,rgba(31,58,77,.2) 0,rgba(31,58,77,.05) 3%,transparent 9%)}
+.face.back::after{background:linear-gradient(270deg,rgba(31,58,77,.2) 0,rgba(31,58,77,.05) 3%,transparent 9%)}
+.corner{position:absolute;bottom:0;width:22%;aspect-ratio:1;max-width:110px;min-width:56px;border:0;padding:0;background:none;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.face.front .corner{right:0} .face.back .corner{left:0}
+.corner::before{content:"";position:absolute;bottom:0;width:26px;height:26px;transition:width .25s cubic-bezier(.3,.1,.2,1),height .25s cubic-bezier(.3,.1,.2,1);filter:drop-shadow(-2px -2px 3px rgba(31,58,77,.28))}
+.face.front .corner::before{right:0;background:linear-gradient(315deg,var(--paper) 0 50%,rgba(255,255,255,.96) 50% 56%,rgba(228,220,205,.95) 100%);clip-path:polygon(100% 0,0 100%,0 0);border-top-left-radius:3px}
+.face.back .corner::before{left:0;background:linear-gradient(45deg,var(--paper) 0 50%,rgba(255,255,255,.96) 50% 56%,rgba(228,220,205,.95) 100%);clip-path:polygon(0 0,100% 100%,100% 0);border-top-right-radius:3px;filter:drop-shadow(2px -2px 3px rgba(31,58,77,.28))}
+.corner:hover::before,.corner:focus-visible::before{width:54px;height:54px}
+.leaf.moving .corner{display:none}
+.pager{display:flex;align-items:center;gap:14px;color:var(--ink)}
+.pager button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:1.1rem}
+.pager span{min-width:96px;text-align:center;font-family:"Noto Serif TC",serif;letter-spacing:.08em}
+.fstrip{display:none;width:100%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px calc(50% - var(--mpw,300px)/2) 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+.fstrip::-webkit-scrollbar{display:none}
+.fstrip .pg{flex:0 0 var(--mpw,300px);width:var(--mpw,300px);scroll-snap-align:center}
+@media (prefers-reduced-motion:reduce){.leaf,.fbook{transition:none}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 </head>
@@ -58,7 +90,13 @@ button{font:inherit;cursor:pointer}
 <section class="book" id="book">
   <div class="tabs" id="tabs"></div>
   <p class="note">範例已拿掉個人資料。</p>
+  <div class="mode"><button type="button" id="modeBtn" aria-pressed="false">翻書模式</button></div>
   <div class="pages" id="pages"></div>
+  <div class="fwrap" id="fwrap">
+    <div class="fbook" id="fbook"></div>
+    <div class="fstrip" id="fstrip"></div>
+    <div class="pager" id="pager"><button type="button" id="prev" aria-label="上一頁">←</button><span id="count"></span><button type="button" id="next" aria-label="下一頁">→</button></div>
+  </div>
 </section>
 
 <script>
@@ -78,13 +116,52 @@ function open(){$('#gate').style.display='none';$('#pubs').style.display='none';
   $('#tabs').innerHTML=meta.books.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==0}">${b.title}</button>`).join('');
   $('#tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===t));show(+t.dataset.i);};
   show(0);}
-let io;
-function show(i){const b=meta.books[i];urls.forEach(URL.revokeObjectURL);urls=[];if(io)io.disconnect();
-  $('#pages').innerHTML=Array.from({length:b.pages},(_,k)=>`<div class="pg${k==0?' first':''}" data-src="${b.key}/${String(k+1).padStart(2,'0')}.txt" aria-label="${b.title} 第 ${k+1} 頁"></div>`).join('');
-  io=new IntersectionObserver(es=>es.forEach(async en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);
-    try{const r=await fetch(el.dataset.src);const t=(await r.text()).trim();const img=await dec(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));const u=URL.createObjectURL(new Blob([img],{type:'image/jpeg'}));urls.push(u);
-    el.innerHTML=`<img src="${u}" alt="${el.getAttribute('aria-label')}">`;}catch(e){}}),{rootMargin:'800px'});
-  document.querySelectorAll('.pg').forEach(el=>io.observe(el));window.scrollTo(0,0);}
+let io,cur=0,cache={},mode='scroll';
+try{mode=sessionStorage.getItem('pf-mode')||'scroll';}catch(e){}
+const wide=()=>window.innerWidth>=900;
+function getUrl(b,n){const id=b.key+'/'+n;if(!cache[id])cache[id]=(async()=>{const r=await fetch(`${b.key}/${String(n).padStart(2,'0')}.txt`);const t=(await r.text()).trim();const img=await dec(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));const u=URL.createObjectURL(new Blob([img],{type:'image/jpeg'}));urls.push(u);return u;})();return cache[id];}
+async function fill(el,b,n){if(el.dataset.done)return;el.dataset.done=1;try{const u=await getUrl(b,n);el.innerHTML=`<img src="${u}" alt="${b.title} 第 ${n} 頁">`;}catch(e){delete el.dataset.done;}}
+function show(i){cur=i;const b=meta.books[i];urls.forEach(URL.revokeObjectURL);urls=[];cache={};if(io)io.disconnect();
+  $('#pages').innerHTML=Array.from({length:b.pages},(_,k)=>`<div class="pg${k==0?' first':''}" data-n="${k+1}" aria-label="${b.title} 第 ${k+1} 頁"></div>`).join('');
+  io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);fill(en.target,b,+en.target.dataset.n);}),{rootMargin:'800px'});
+  document.querySelectorAll('#pages .pg').forEach(el=>io.observe(el));
+  leaves=[];k=0;busy=false;pend=null;$('#fbook').innerHTML='';$('#fstrip').innerHTML='';stripFor=-1;
+  apply();window.scrollTo(0,0);}
+
+/* ---- 翻書(電腦):翻角才翻頁 ---- */
+let leaves=[],k=0,busy=false,pend=null,L=0,stripFor=-1,sio;
+function sizeBook(){const top=$('#fwrap').getBoundingClientRect().top+window.scrollY;const avail=Math.max(320,window.innerHeight-150);
+  let ph=Math.min(avail,1000),pw=ph*1412/2000;const maxPw=(window.innerWidth-120)/2;if(pw>maxPw){pw=maxPw;ph=pw*2000/1412;}
+  const f=$('#fbook');f.style.width=Math.floor(pw)*2+'px';f.style.height=Math.floor(ph)+'px';}
+function buildBook(){const b=meta.books[cur];if(leaves.length)return;L=Math.ceil(b.pages/2);const f=$('#fbook');
+  for(let i=0;i<L;i++){const lf=document.createElement('div');lf.className='leaf';const fr=2*i+1,bk=2*i+2;
+    lf.innerHTML=`<div class="face front" data-n="${fr}"></div><div class="face back" data-n="${bk<=b.pages?bk:''}"></div>`;
+    lf.querySelectorAll('.face').forEach(fc=>{const c=document.createElement('button');c.type='button';c.className='corner';c.setAttribute('aria-label',fc.classList.contains('front')?'下一頁':'上一頁');c.onclick=e=>{e.stopPropagation();flipTo(i<k?k-1:k+1);};fc.appendChild(c);});
+    f.appendChild(lf);leaves.push(lf);}}
+async function faceFill(fc){const b=meta.books[cur];const n=+fc.dataset.n;if(!n||fc.dataset.done)return;fc.dataset.done=1;try{const u=await getUrl(b,n);const im=document.createElement('img');im.src=u;im.alt=`${b.title} 第 ${n} 頁`;fc.insertBefore(im,fc.firstChild);}catch(e){delete fc.dataset.done;}}
+function zs(){leaves.forEach((lf,i)=>{lf.style.zIndex=i<k?(i+1):(L-i+L);});}
+function paint(){const b=meta.books[cur];leaves.forEach((lf,i)=>lf.classList.toggle('flipped',i<k));const f=$('#fbook');f.classList.toggle('k0',k===0);f.classList.toggle('kend',k===L&&b.pages%2===0);
+  const lp=2*k,rp=2*k+1;$('#count').textContent=(k===0?'1':(rp>b.pages?String(lp):lp+'–'+rp))+' / '+b.pages;
+  for(let i=Math.max(0,k-3);i<Math.min(L,k+3);i++)leaves[i].querySelectorAll('.face').forEach(faceFill);}
+function flipTo(t){t=Math.max(0,Math.min(L,t));if(busy){pend=t;return;}if(t===k)return;const dir=t>k?1:-1,steps=Math.abs(t-k);busy=true;let n=0;
+  const one=()=>{const idx=dir>0?k:k-1;const lf=leaves[idx];lf.style.zIndex=3*L;lf.classList.add('moving');k+=dir;paint();
+    setTimeout(()=>{lf.classList.remove('moving');zs();},900);
+    n++;if(n<steps)setTimeout(one,260);else setTimeout(()=>{busy=false;if(pend!==null){const q=pend;pend=null;flipTo(q);}},450);};one();}
+/* ---- 翻書(手機):左右滑 ---- */
+function buildStrip(){const b=meta.books[cur];const st=$('#fstrip');st.style.setProperty('--mpw',Math.min(window.innerWidth-40,(window.innerHeight-200)*1412/2000)+'px');
+  if(stripFor===cur)return;stripFor=cur;st.innerHTML=Array.from({length:b.pages},(_,i)=>`<div class="pg" data-n="${i+1}"></div>`).join('');
+  if(sio)sio.disconnect();sio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;fill(en.target,b,+en.target.dataset.n);}),{root:st,rootMargin:'0px 600px'});
+  st.onscroll=()=>{const w=st.firstElementChild.getBoundingClientRect().width+16;$('#count').textContent=Math.max(1,Math.min(b.pages,Math.round(st.scrollLeft/w)+1))+' / '+b.pages;};
+  [...st.children].forEach(el=>sio.observe(el));$('#count').textContent='1 / '+b.pages;}
+function apply(){const flip=mode==='flip';document.body.classList.toggle('flip',flip);$('#modeBtn').setAttribute('aria-pressed',flip);$('#modeBtn').textContent=flip?'往下滑閱讀':'翻書模式';
+  if(!flip)return;const w=wide();$('#fbook').style.display=w?'block':'none';$('#fstrip').style.display=w?'none':'flex';$('#prev').style.display=$('#next').style.display=w?'':'none';
+  if(w){buildBook();sizeBook();zs();paint();}else buildStrip();
+  if(byUser){byUser=false;$('#fwrap').scrollIntoView({block:'start',behavior:'smooth'});}}
+let byUser=false;
+$('#modeBtn').onclick=()=>{byUser=true;mode=mode==='flip'?'scroll':'flip';try{sessionStorage.setItem('pf-mode',mode);}catch(e){}apply();};
+$('#prev').onclick=()=>flipTo(k-1);$('#next').onclick=()=>flipTo(k+1);
+document.addEventListener('keydown',e=>{if(mode!=='flip'||!wide()||$('#book').style.display!=='block'||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowLeft')flipTo(k-1);if(e.key==='ArrowRight')flipTo(k+1);});
+let rt,lastW=window.innerWidth;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!meta||$('#book').style.display!=='block')return;const w=window.innerWidth;if(w!==lastW){lastW=w;apply();}else if(mode==='flip'&&wide())sizeBook();},200);});
 load();
 </script>
 </body>
