@@ -126,6 +126,15 @@ body.flipmode .scroll, body.flipmode .hint{display:none!important}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden;cursor:pointer}
 .face img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .face.back{transform:rotateY(180deg)}
+.face{cursor:default}
+.corner{position:absolute;bottom:0;width:22%;aspect-ratio:1;max-width:110px;min-width:56px;border:0;padding:0;background:none;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.face.front .corner{right:0} .face.back .corner{left:0}
+.corner::before{content:"";position:absolute;bottom:0;width:26px;height:26px;transition:width .25s cubic-bezier(.3,.1,.2,1),height .25s cubic-bezier(.3,.1,.2,1);filter:drop-shadow(-2px -2px 3px rgba(40,25,15,.28))}
+.face.front .corner::before{right:0;background:linear-gradient(315deg,var(--sand2) 0 50%,rgba(255,252,245,.96) 50% 56%,rgba(214,200,176,.9) 100%);clip-path:polygon(100% 0,0 100%,0 0);border-top-left-radius:3px}
+.face.back .corner::before{left:0;background:linear-gradient(45deg,var(--sand2) 0 50%,rgba(255,252,245,.96) 50% 56%,rgba(214,200,176,.9) 100%);clip-path:polygon(0 0,100% 100%,100% 0);border-top-right-radius:3px;filter:drop-shadow(2px -2px 3px rgba(40,25,15,.28))}
+.corner:hover::before,.corner:focus-visible::before{width:54px;height:54px}
+.corner:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.leaf.moving .corner{display:none}
 .face::after{content:"";position:absolute;inset:0;pointer-events:none}
 .face.front::after{background:linear-gradient(90deg,rgba(40,25,15,.22) 0,rgba(40,25,15,.06) 3%,transparent 9%)}
 .face.back::after{background:linear-gradient(270deg,rgba(40,25,15,.22) 0,rgba(40,25,15,.06) 3%,transparent 9%)}
@@ -227,10 +236,10 @@ body.flipmode header{padding-top:10px} body.flipmode header .sub,body.flipmode h
       const lf=document.createElement('div'); lf.className='leaf';
       const f=2*i+1, bk=2*i+2;
       lf.innerHTML='<div class="face front"><img src="'+src(f)+'" alt="第'+f+'頁" loading="'+(i<3?'eager':'lazy')+'"></div><div class="face back"><img src="'+src(bk)+'" alt="第'+bk+'頁" loading="'+(i<3?'eager':'lazy')+'"></div>';
-      lf.querySelector('.front').onclick=()=>flipTo(k+1);
-      lf.querySelector('.back').onclick=()=>flipTo(k-1);
-      lf.querySelector('.front').ondblclick=e=>{e.stopPropagation();openZoom(f);};
-      lf.querySelector('.back').ondblclick=e=>{e.stopPropagation();openZoom(bk);};
+      const cf=document.createElement('button'); cf.type='button'; cf.className='corner'; cf.setAttribute('aria-label','下一頁'); cf.onclick=e=>{e.stopPropagation();flipTo(i<k?k-1:k+1);}; cf.ondblclick=e=>e.stopPropagation(); lf.querySelector('.front').appendChild(cf);
+      const cb=document.createElement('button'); cb.type='button'; cb.className='corner'; cb.setAttribute('aria-label','上一頁'); cb.onclick=e=>{e.stopPropagation();flipTo(i<k?k-1:k+1);}; cb.ondblclick=e=>e.stopPropagation(); lf.querySelector('.back').appendChild(cb);
+      lf.querySelector('.front').ondblclick=e=>{e.stopPropagation();openZoom(i<k?bk:f);};
+      lf.querySelector('.back').ondblclick=e=>{e.stopPropagation();openZoom(i<k?bk:f);};
       b.appendChild(lf); leaves.push(lf);
     }
     setTimeout(()=>leaves.forEach(lf=>lf.querySelectorAll('img').forEach(im=>im.loading='eager')),1200);
